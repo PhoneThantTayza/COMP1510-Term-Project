@@ -1,13 +1,13 @@
 import random
 
-VALID_CHOICES = ["rock", "paper", "scissor"]
+VALID_CHOICES = ["rock", "paper", "scissors"]
 def game_explain() -> None:
     """Display the game rules and scoring."""
     print(
-        "\n=== Rock Paper Scissor ===\n"
+        "\n=== Rock Paper Scissors ===\n"
         "Choose how many rounds you want to play.\n"
-        "Each round, choose rock, paper, or scissor to compete against the computer.\n"
-        "Rock beats scissor, scissor beats paper, and paper beats rock.\n"
+        "Each round, choose rock, paper, or scissors to compete against the computer.\n"
+        "Rock beats scissors, scissors beats paper, and paper beats rock.\n"
         "Matching choices result in a tie. Ties count toward the chosen rounds.\n"
         "Each round you win earns 1 point.\n"
         "The overall winner is determined by the number of rounds won.\n"
@@ -30,13 +30,13 @@ def get_rounds() -> int:
 def user_choice() -> str:
     """Return a valid rock, paper, or scissors choice or error message"""
     while True:
-        user = input("Enter your choice, Rock, Paper, or Scissor: ").lower().strip()
+        user = input("Enter your choice, Rock, Paper, or Scissors: ").lower().strip()
         if user in VALID_CHOICES:
             return user
-        print("Invalid choice. Please enter rock, paper, or scissor.")
+        print("Invalid choice. Please enter rock, paper, or scissors.")
 
 def computer_choice() -> str:
-    """A randomly generated choice from rock, peper, scissors"""
+    """A randomly generated choice from rock, paper, scissors"""
     return random.choice(VALID_CHOICES)
 
 def decide_win_lose_each_round( user: str,  computer: str) -> str:
@@ -49,9 +49,9 @@ def decide_win_lose_each_round( user: str,  computer: str) -> str:
     return "tie" if (
         (computer == user)
     ) else "win" if (
-        (user == "rock" and computer == "scissor") or
+        (user == "rock" and computer == "scissors") or
         (user == "paper" and computer == "rock") or
-        (user == "scissor" and computer == "paper")
+        (user == "scissors" and computer == "paper")
     ) else "lose"
 
 def play(player_name):

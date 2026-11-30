@@ -1,16 +1,17 @@
 import random
 
 def computer_choice(arr):
-    """Randomly choose an available position, retrying recursively if occupied.
+    """Randomly choose from the available positions.
 
     :param arr: The board containing at least one available integer position.
     :return: The chosen available position as an integer.
     """
-    choice = random.choice(random.choice(arr))
-    if isinstance(choice, int):
-        return choice
-    else: #recursion
-        return computer_choice(arr)
+    available_positions = []
+    for row in arr:
+        for position in row:
+            if isinstance(position, int):
+                available_positions.append(position)
+    return random.choice(available_positions)
 
 def create_arr(rows, cols):
     """Create a board with positions numbered consecutively from one.
@@ -126,7 +127,6 @@ def vertical_align(arr, symbol, count_match):
     #fill with 0 for vertical counts
     for i in range(len(arr)):
         counts.append(0)
-    #check
     for i in range(len(arr)):
         for j in range(len(arr[i])):
             if arr[i][j] == symbol:
@@ -197,11 +197,19 @@ def get_valid_position(arr):
 
 
 def get_board_size():
-    """Ask the player for the number of rows and columns.
+    """Ask until the player enters a board size of at least three.
 
-    :return: The entered board size as an integer.
+    :return: The entered board size as an integer of at least three.
     """
-    return int(input("Choose how many rows and columns: (3 for 3x3, 4 for 4x4, etc) "))
+    while True:
+        try:
+            size = int(input("Choose how many rows and columns: (3 for 3x3, 4 for 4x4, etc) "))
+        except ValueError:
+            print("Please enter a whole number of at least 3.")
+            continue
+        if size >= 3:
+            return size
+        print("Please enter a whole number of at least 3.")
 
 
 def show_result(status, user, horizontal_check, vertical_check, diagonal_check):
@@ -230,6 +238,18 @@ def show_result(status, user, horizontal_check, vertical_check, diagonal_check):
     return score
 
 
+def explain_rules():
+    """Print the game rules and scoring before play begins.
+
+    :return: None.
+    """
+    print("Choose a square board size and play against the computer.")
+    print("Choose cross (X) or circle (O). X always goes first.")
+    print("Win by filling an entire row, column, or either corner-to-corner diagonal with your symbol.")
+    print("For example, a 4x4 board requires four matching symbols in a line.")
+    print("Scores: win = 2, draw = 1, loss = 0.")
+
+
 def play(player_name):
     """Run one Tic-Tac-Toe session on a square board chosen by the player.
 
@@ -238,6 +258,7 @@ def play(player_name):
     """
     #cross first, circle second
     print("Welcome to Tic Tac Toe")
+    explain_rules()
     rows_x_cols = get_board_size()
     score = 0
     user, comp = cross_circle()
